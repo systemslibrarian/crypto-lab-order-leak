@@ -38,7 +38,7 @@ import { COVERED_CLAIMS, COVERED_VERDICTS, MARKER_MUTATIONS } from './verdict-mu
 
 /** Uppercase outcome tokens. Case-sensitive on purpose: prose says "recovered". */
 const VERDICT_WORDS =
-  /\b(NOTHING RECOVERED|TAGS VERIFIED|TAG FAILURE|SAMPLE WARNING|RECOVERED|MISMATCHED|MISMATCH|AMBIGUOUS|MATCHED|VERIFIED|REJECTED|WAITING)\b/
+  /\b(NOTHING RECOVERED|TAGS VERIFIED|TAG FAILURE|SAMPLE WARNING|UNVERIFIED GUESS|RECOVERED|MISMATCHED|MISMATCH|AMBIGUOUS|MATCHED|VERIFIED|REJECTED|WAITING)\b/
 
 /** Classes that paint an outcome. Excludes danger-fact/safe-fact, which label the
  *  selected scheme rather than a result. */

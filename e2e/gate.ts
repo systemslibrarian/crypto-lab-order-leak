@@ -653,7 +653,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.getByText('Range query 73-149 matched', { exact: false })).toBeVisible();
   await scanAt('salary ORE query complete');
   await page.getByRole('button', { name: 'Run recovery' }).click();
-  await expect(page.getByText('Cumulative matching used', { exact: false })).toBeVisible();
+  await expect(page.getByText('A simplified NKW-inspired CDF-boundary heuristic aligned', { exact: false })).toBeVisible();
   await scanAt('salary MSDB recovery complete');
   await page.getByRole('button', { name: 'Reveal sealed truth' }).click();
   await expect(page.locator('[data-verdict="recovery-score"]')).toBeVisible();

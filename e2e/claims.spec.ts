@@ -161,7 +161,7 @@ test('tiny datasets warn, the warning names the sample it judges, and hidden con
 
   await selectRows(page, 24)
   await expectVerdict(page, 'sample-warning', {
-    text: 'SAMPLE WARNING: 24 rows is fewer than the 30 that make frequency statistics stable. Treat this result as an illustration, not evidence.',
+    text: "SAMPLE WARNING: 24 rows is below this demo's 30-row warning threshold. Frequency stability depends on the value distribution and how well the auxiliary population represents it. Treat this result as an illustration, not evidence.",
     result: 'unstable',
     className: 'warning',
   })
@@ -248,9 +248,10 @@ test('the randomized control survives a query and a recovery that both really ru
 test('authenticated deterministic ciphertexts can still be recovered', async ({ page }) => {
   await page.goto('/')
   const rows = await rowCount(page)
-  await expect(page.getByRole('heading', { name: 'Authenticated, never decrypted, and recovered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Queried without decryption; authenticated in a separate local fixture' })).toBeVisible()
   await expectVerdict(page, 'dte-tags', { text: 'TAGS VERIFIED', result: 'pass', className: '' })
-  await expect(page.getByText('The query module holds no key')).toBeVisible()
+  await expect(page.getByText('The database query module holds no key')).toBeVisible()
+  await expect(page.getByText('decrypts each AES-GCM-SIV ciphertext to authenticate its tag')).toBeVisible()
   await page.getByRole('button', { name: 'Run query on ciphertexts' }).click()
   await page.getByRole('button', { name: 'Run recovery' }).click()
   await page.getByRole('button', { name: 'Reveal sealed truth' }).click()
@@ -298,7 +299,7 @@ test("the public histogram is the attacker's auxiliary table and it totals the s
   }
 })
 
-test('pairwise MSDB tree and cumulative matching recover salary but shifted statistics degrade it', async ({ page }) => {
+test('the CDF-boundary heuristic and separate MSDB tree recover salary but shifted statistics degrade it', async ({ page }) => {
   test.setTimeout(120_000)
   await page.goto('/')
   await page.getByRole('button', { name: 'Salary', exact: true }).click()
@@ -311,7 +312,7 @@ test('pairwise MSDB tree and cumulative matching recover salary but shifted stat
     if (rows !== (await rowCount(page))) await selectRows(page, rows)
     await page.getByRole('button', { name: 'Run recovery' }).click()
     await expectVerdict(page, 'run-status', {
-      text: new RegExp(`^Cumulative matching used ${((rows * (rows - 1)) / 2).toLocaleString('en-US')} pairwise CLWW comparisons;`),
+      text: new RegExp(`^A simplified NKW-inspired CDF-boundary heuristic aligned \\d+ ordered ciphertext buckets\\. Separately, the MSDB tree visualization computed ${((rows * (rows - 1)) / 2).toLocaleString('en-US')} pairwise CLWW comparisons;`),
       result: 'recovered',
       className: 'status neutral',
     })
@@ -376,6 +377,30 @@ test('the live tradeoff explains that the database feature is also the attacker 
   await expect(page.getByRole('region', { name: 'Department under AES-GCM randomized control' })).toContainText('No stable pattern remains for a count or a rank to match')
 })
 
+test('rerendering controls preserves keyboard focus and its next logical stop', async ({ page }) => {
+  for (const width of [1280, 380]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+
+    const salary = page.getByRole('button', { name: 'Salary', exact: true })
+    await salary.focus()
+    await page.keyboard.press('Enter')
+    await expect(salary).toBeFocused()
+
+    const ore = page.getByRole('button', { name: 'Order-revealing (ORE)', exact: true })
+    await ore.focus()
+    await page.keyboard.press('Enter')
+    await expect(ore).toBeFocused()
+
+    const query = page.getByRole('button', { name: 'Run query on ciphertexts' })
+    await query.focus()
+    await page.keyboard.press('Enter')
+    await expect(query).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.table-wrap').first()).toBeFocused()
+  }
+})
+
 test('per-row verdicts follow the guess against the sealed truth', async ({ page }) => {
   await page.goto('/')
   const rows = await rowCount(page)
@@ -391,6 +416,7 @@ test('per-row verdicts follow the guess against the sealed truth', async ({ page
   await page.getByRole('button', { name: 'Age', exact: true }).click()
   await page.getByRole('button', { name: 'Order-preserving (OPE)', exact: true }).click()
   await page.getByRole('button', { name: 'Run recovery' }).click()
+  await expectEveryVerdict(page, 'row-outcome', { text: 'UNVERIFIED GUESS', result: 'guess', className: 'amber-text', count: shown })
   await page.getByRole('button', { name: 'Reveal sealed truth' }).click()
   await expect(page.locator('[data-verdict="recovery-score"]')).toHaveAttribute('data-score', `${rows}/${rows}`)
   await expectEveryVerdict(page, 'row-outcome', { text: '! RECOVERED', result: 'recovered', className: 'alarm-text', count: shown })

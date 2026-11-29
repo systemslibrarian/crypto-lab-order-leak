@@ -128,7 +128,7 @@ async function query() {
     const matched = encryptedRange(sealed, column, selectedScheme, encrypt(minimum), encrypt(maximum)).length
     status = { text: `Range query ${minimum}-${maximum} matched ${matched} sealed rows; ORDER BY returned ${encryptedSort(sealed, column, selectedScheme).length} rows without decryption.`, result: 'queried' }
   }
-  render()
+  render('#query')
 }
 
 function recover() {
@@ -150,9 +150,12 @@ function recover() {
     } else if (selectedScheme === 'ore') {
       const observations = sealed.map((row) => ({ id: row.id, ciphertext: row[column].ore }))
       const tree = recoverOreTree(observations)
+      const bucketCount = tree.ordered.reduce((count, row, index, ordered) => (
+        count + (index === 0 || compareOreObservations(ordered[index - 1].ciphertext, row.ciphertext) !== 0 ? 1 : 0)
+      ), 0)
       const guesses = cumulativeRecover(observations, encodedPublicValues(), compareOreObservations)
       recovered = new Map([...guesses].map(([id, guess]) => [id, decodeGuess(guess)]))
-      status = { text: `Cumulative matching used ${tree.pairs.length.toLocaleString()} pairwise CLWW comparisons; the recovered radix tree begins at MSDB depth ${tree.tree?.kind === 'branch' ? tree.tree.depth : 'none'}. No key was imported.`, result: 'recovered' }
+      status = { text: `A simplified NKW-inspired CDF-boundary heuristic aligned ${bucketCount.toLocaleString()} ordered ciphertext buckets. Separately, the MSDB tree visualization computed ${tree.pairs.length.toLocaleString()} pairwise CLWW comparisons; the recovered radix tree begins at MSDB depth ${tree.tree?.kind === 'branch' ? tree.tree.depth : 'none'}. No key was imported.`, result: 'recovered' }
     } else {
       // The control is attacked with the same frequency machinery as DTE. It is
       // only a control if it survives the attack when the attack actually runs.
@@ -174,11 +177,11 @@ function recover() {
   } catch (error) {
     status = { text: `RECOVERY REJECTED: ${error instanceof Error ? error.message : 'Auxiliary support mismatch.'}`, result: 'rejected' }
     revealed = false
-    render()
+    render('#recover')
     return
   }
   revealed = false
-  render()
+  render('#recover')
 }
 
 function score() {
@@ -223,10 +226,10 @@ async function resealRows(nextSize: number): Promise<void> {
     sealing = false
     status = { text: 'Dataset resize failed. The previous sealed dataset remains active.', result: 'seal-failed' }
   }
-  render()
+  render('#row-count')
 }
 
-function render() {
+function render(focusSelector?: string) {
   const rowSelection = pendingRowCount ?? rows.length
   const distribution = publicValues().reduce<Record<string, number>>((counts, value) => {
     counts[value] = (counts[value] ?? 0) + 1
@@ -247,7 +250,7 @@ function render() {
       if (guess === undefined) return { text: 'WAITING', result: 'waiting', className: '' }
       return guess === null
         ? { text: '? AMBIGUOUS', result: 'ambiguous', className: 'amber-text' }
-        : { text: '! RECOVERED', result: 'recovered', className: 'alarm-text' }
+        : { text: 'UNVERIFIED GUESS', result: 'guess', className: 'amber-text' }
     }
     if (guess === actual(row)) return { text: '! RECOVERED', result: 'recovered', className: 'alarm-text' }
     return guess == null
@@ -279,7 +282,7 @@ function render() {
       ${(['dte', 'ope', 'ore', 'control'] as const).map((choice) => `<button class="${selectedScheme === choice ? 'active' : ''}" data-scheme="${choice}" aria-pressed="${selectedScheme === choice}" ${sealing ? 'disabled' : ''}>${choice === 'dte' ? 'Deterministic (DTE)' : choice === 'ope' ? 'Order-preserving (OPE)' : choice === 'ore' ? 'Order-revealing (ORE)' : 'Randomized control'}</button>`).join('')}
     </div></div></div><div class="control-pair"><label>Rows <select id="row-count" ${sealing ? 'disabled' : ''}><option value="24" ${rowSelection === 24 ? 'selected' : ''}>24 (tiny)</option><option value="240" ${rowSelection === 240 ? 'selected' : ''}>240</option><option value="500" ${rowSelection === 500 ? 'selected' : ''}>500</option><option value="1000" ${rowSelection === 1000 ? 'selected' : ''}>1,000</option></select></label><label>Public population <select id="population" ${sealing ? 'disabled' : ''}><option value="matching" ${auxiliaryPopulation === 'matching' ? 'selected' : ''}>Matching synthetic</option><option value="shifted" ${auxiliaryPopulation === 'shifted' ? 'selected' : ''}>Shifted population</option><option value="mismatch" ${auxiliaryPopulation === 'mismatch' ? 'selected' : ''}>Mismatched support</option></select></label></div></section>
     <section class="leakage-ledger" aria-labelledby="tradeoff-title"><div class="ledger-heading"><span>SELECTED EXPERIMENT</span><h2 id="tradeoff-title">${columnName()} under ${schemeName()}</h2></div><div class="ledger-facts"><div><b>DATABASE GAINS</b><p>${currentLesson.feature}</p></div><div><b>PATTERN LEFT VISIBLE</b><p>${currentLesson.leak}</p></div><div class="${isControl ? 'safe-fact' : 'danger-fact'}"><b>ATTACKER CAN</b><p>${currentLesson.attack}</p></div></div></section>
-    ${rows.length < 30 ? `<p class="warning" role="status" data-verdict="sample-warning" data-result="unstable">SAMPLE WARNING: ${rows.length} rows is fewer than the 30 that make frequency statistics stable. Treat this result as an illustration, not evidence.</p>` : ''}
+    ${rows.length < 30 ? `<p class="warning" role="status" data-verdict="sample-warning" data-result="unstable">SAMPLE WARNING: ${rows.length} rows is below this demo's 30-row warning threshold. Frequency stability depends on the value distribution and how well the auxiliary population represents it. Treat this result as an illustration, not evidence.</p>` : ''}
     <section class="lab-grid">
       <article class="panel dba"><div class="panel-title"><span>DBA VIEW</span><small>${columnName()} · ${schemeName()} · ${isControl ? 'control' : 'leaky by design'}</small></div><p>The database sees sealed values and evaluates only the selected ciphertext relation.</p><button class="command" id="query" ${sealing ? 'disabled' : ''}>${isControl ? 'Try a query' : 'Run query on ciphertexts'}</button><output class="status neutral" role="status" aria-live="polite" data-verdict="run-status" data-result="${escapeHtml(status.result)}">${escapeHtml(status.text)}</output>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Sealed database rows"><table><thead><tr><th>ROW</th><th>SEALED VALUE</th><th>PROPERTY</th></tr></thead><tbody>${selected().map((row) => { const cipher = ciphertextFor(row.id); return `<tr><td data-claim="row-id" data-value="${row.id}">${row.id}</td><td class="cipher" data-claim="sealed-cipher" data-value="${cipher}">${cipher}</td><td>${isControl ? 'none' : selectedScheme === 'dte' ? '=' : selectedScheme === 'ore' ? 'order + MSDB' : 'order'}</td></tr>` }).join('')}</tbody></table></div></article>
@@ -288,8 +291,8 @@ function render() {
       <div class="table-wrap" tabindex="0" role="region" aria-label="Recovered attacker rows"><table><thead><tr><th>ROW</th><th>RECOVERED</th><th>VERDICT</th></tr></thead><tbody>${selected().map((row) => { const guess = recovered.get(row.id); const verdict = rowOutcome(row); const shown = guess === undefined ? '—' : guess === null ? 'ambiguous' : String(guess); return `<tr><td data-claim="row-id" data-value="${row.id}">${row.id}</td><td data-claim="attack-guess" data-value="${guess === undefined ? 'pending' : guess === null ? 'ambiguous' : guess}">${shown}</td><td data-verdict="row-outcome" data-result="${verdict.result}" class="${verdict.className}">${verdict.text}</td></tr>` }).join('')}</tbody></table></div>
       <div class="reveal"><button class="command secondary" id="reveal" ${!sealing && recovered.size ? '' : 'disabled'}>Reveal sealed truth</button>${revealed ? `<strong class="${scoreVerdict.className}" data-verdict="recovery-score" data-result="${scoreVerdict.result}" data-score="${scorecard.matched}/${rows.length}">${scoreVerdict.text}</strong>` : ''}</div></article>
     </section>
-    <section class="evidence"><h2>Authenticated, never decrypted, and recovered</h2><p>Authentication check for each deterministic AES-GCM-SIV department ciphertext: <strong data-verdict="dte-tags" data-result="${tagVerdict.result}">${tagVerdict.text}</strong>. The query module holds no key, equality still succeeds, and frequency analysis recovers cells from public counts.</p></section>
-    <details><summary>Method notes and limits</summary><p>BCLO uses exact hypergeometric splitting over an 8-bit plaintext to 16-bit ciphertext domain. Binary CLWW emits eight HMAC-derived trits; all pairwise comparisons reconstruct a radix tree. NKW cumulative matching aligns its bucket CDF to auxiliary data. The OPE sorting attack is complete for dense ages but incomplete for sparse salaries because order omits the gaps.</p></details>
+    <section class="evidence"><h2>Queried without decryption; authenticated in a separate local fixture</h2><p>The database query module holds no key and evaluates only the ciphertext relation. Separately, this page's local validation fixture supplies the DTE key, decrypts each AES-GCM-SIV ciphertext to authenticate its tag, then discards the plaintext: <strong data-verdict="dte-tags" data-result="${tagVerdict.result}">${tagVerdict.text}</strong>. Frequency analysis still recovers cells from public counts.</p></section>
+    <details><summary>Method notes and limits</summary><p>BCLO uses exact hypergeometric splitting over an 8-bit plaintext to 16-bit ciphertext domain. Binary CLWW emits eight HMAC-derived trits; a separate all-pairs computation reconstructs an MSDB radix tree. This demo does not reproduce NKW's LSAP optimizer: its simplified, NKW-inspired heuristic independently aligns observed CDF boundaries to auxiliary boundaries. The OPE sorting attack is complete for dense ages but incomplete for sparse salaries because order omits the gaps.</p></details>
     <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>`
 
   app.querySelectorAll<HTMLButtonElement>('[data-column]').forEach((button) => button.addEventListener('click', () => {
@@ -300,7 +303,7 @@ function render() {
     recovered = new Map()
     revealed = false
     status = retired()
-    render()
+    render(`[data-column="${next}"]`)
   }))
   app.querySelectorAll<HTMLButtonElement>('[data-scheme]').forEach((button) => button.addEventListener('click', () => {
     const next = button.dataset.scheme as typeof selectedScheme
@@ -310,13 +313,14 @@ function render() {
     recovered = new Map()
     revealed = false
     status = retired()
-    render()
+    render(`[data-scheme="${next}"]`)
   }))
   app.querySelector<HTMLButtonElement>('#query')!.addEventListener('click', () => { void query() })
   app.querySelector<HTMLButtonElement>('#recover')!.addEventListener('click', recover)
-  app.querySelector<HTMLButtonElement>('#reveal')!.addEventListener('click', () => { revealed = true; render() })
+  app.querySelector<HTMLButtonElement>('#reveal')!.addEventListener('click', () => { revealed = true; render('#reveal') })
   app.querySelector<HTMLSelectElement>('#row-count')!.addEventListener('change', (event) => { void resealRows(Number((event.target as HTMLSelectElement).value)) })
-  app.querySelector<HTMLSelectElement>('#population')!.addEventListener('change', (event) => { retirePendingOperations(); const chosen = (event.target as HTMLSelectElement).value; if (!isAuxiliaryPopulation(chosen)) return; auxiliaryPopulation = chosen; recovered = new Map(); revealed = false; status = { text: `Auxiliary population changed to ${auxiliaryPopulation}. Previous recovery retired.`, result: 'retired' }; render() })
+  app.querySelector<HTMLSelectElement>('#population')!.addEventListener('change', (event) => { retirePendingOperations(); const chosen = (event.target as HTMLSelectElement).value; if (!isAuxiliaryPopulation(chosen)) return; auxiliaryPopulation = chosen; recovered = new Map(); revealed = false; status = { text: `Auxiliary population changed to ${auxiliaryPopulation}. Previous recovery retired.`, result: 'retired' }; render('#population') })
+  if (focusSelector) app.querySelector<HTMLElement>(focusSelector)?.focus()
 }
 
 render()
