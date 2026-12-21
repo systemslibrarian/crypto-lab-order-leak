@@ -130,3 +130,13 @@ mutation that proves it is in the record.
 The job runs as its own required check and `deploy` needs it, so neither a merge nor a
 direct push to main can ship past it.
 
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **AES-GCM-SIV construction.** S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019. [doi:10.17487/RFC8452](https://doi.org/10.17487/RFC8452). The defining AES-GCM-SIV specification for the deterministic-encryption component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

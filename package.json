@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run reading:check && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:a11y": "playwright test",
     "test:verdicts": "playwright test --project=verdict-coverage",
     "test:mutations": "node scripts/mutation.mjs verify",
-    "test:workflow": "node --test tests/workflow-controls.test.mjs"
+    "test:workflow": "node --test tests/workflow-controls.test.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
     "@noble/ciphers": "^2.5.0",

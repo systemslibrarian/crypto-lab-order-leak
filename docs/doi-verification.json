@@ -1,0 +1,24 @@
+{
+  "checkedUtc": "2026-12-21T14:45:54.103495+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC8452",
+      "crossrefDoi": "10.17487/rfc8452",
+      "title": "AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption",
+      "authors": [
+        "S. Gueron",
+        "A. Langley",
+        "Y. Lindell"
+      ],
+      "year": 2019,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8452",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8452",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8452.txt",
+      "catalogId": "CL18990",
+      "catalogRowAtCheck": 44023,
+      "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019."
+    }
+  ]
+}

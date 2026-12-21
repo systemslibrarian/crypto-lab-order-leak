@@ -1,0 +1,10 @@
+[
+  {
+    "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019.",
+    "doi": "10.17487/RFC8452",
+    "catalogId": "CL18990",
+    "checkedUtc": "2026-12-21",
+    "label": "AES-GCM-SIV construction",
+    "note": "The defining AES-GCM-SIV specification for the deterministic-encryption component."
+  }
+]
