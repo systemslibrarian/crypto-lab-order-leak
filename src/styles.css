@@ -28,3 +28,52 @@ a { color:#d7b8f4; text-decoration:underline; text-underline-offset:.16em; }butt
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.cl-hero + .challenge-callout { margin: 0 0 1.25rem; background: #211b2a; }
+.cl-hero + .challenge-callout a { color: #d7b8f4; font-weight: bold; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: #d7b8f4;
+  --student-accent-hover: #e7c8ff;
+  --student-accent-ink: #16101d;
+  --student-bg: #12141a;
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #303542;
+  --student-border: var(--border);
+  --student-border-strong: var(--control-edge);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text);
+  --student-neutral-bg: #161d29;
+  --student-ok: var(--ok);
+  --student-ok-bg: #14261a;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--amber);
+  --student-warning-bg: #29200f;
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: #2c1513;
+  --student-alarm-ink: var(--text);
+  --student-display: Georgia, 'Times New Roman', serif;
+  --student-mono: ui-monospace, monospace;
+  /* As wide as the exhibits above it. */
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.55;
+  scroll-margin-top: 1rem;
+}
+/* This page draws every details element as a box. The panel has its own style for them. */
+#challenge details { margin: 1rem 0 0; padding: 0; border-left: 0; background: none; }
+/* The footer follows the Challenge, as wide as the exhibits. */
+body > .scripture-footer { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; }
+@media (max-width: 640px) {
+  #challenge, body > .scripture-footer { width: calc(100% - 1rem); }
+  #challenge { padding: .8rem .7rem; }
+}

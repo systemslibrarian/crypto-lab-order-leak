@@ -7,3 +7,4 @@ playwright-report/
 # A committed copy ages silently into a second, wrong standard (audits/kickoff.md).
 CRYPTO-LAB-TEMPLATE*.md
 _MASTER-TEMPLATE.md
+__pycache__/

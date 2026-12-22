@@ -640,7 +640,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('shifted public population retires the department recovery');
   await page.locator('#population').selectOption('mismatch');
   await page.getByRole('button', { name: 'Run recovery' }).click();
-  await expect(page.getByRole('status')).toContainText('RECOVERY REJECTED: Auxiliary support mismatch');
+  await expect(page.locator('#app').getByRole('status')).toContainText('RECOVERY REJECTED: Auxiliary support mismatch');
   await expect(page.getByRole('button', { name: 'Reveal sealed truth' })).toBeDisabled();
   await scanAt('mismatched public support rejects department recovery');
   await page.locator('#population').selectOption('matching');
@@ -663,7 +663,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Salary', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Salary', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Run recovery' }).click();
-  await expect(page.getByRole('status')).toContainText('Sorting attack incomplete: sparse support');
+  await expect(page.locator('#app').getByRole('status')).toContainText('Sorting attack incomplete: sparse support');
   await expect(page.getByRole('button', { name: 'Reveal sealed truth' })).toBeDisabled();
   await scanAt('salary OPE sorting attack explicitly incomplete');
 
@@ -731,4 +731,20 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('.table-wrap').nth(1).focus();
   await expect(page.locator('.table-wrap').nth(1)).toBeFocused();
   await scanAt('recovered attacker scroller focused');
+
+  // The Challenge: every folded part open, once with a finished batch for each exercise and once
+  // with a run that stopped on an error.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  for (const exercise of ['order-leak-departments', 'order-leak-salaries']) {
+    await page.locator('#student-exercise').selectOption(exercise);
+    await page.locator('#student-load-worked').click();
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+    await expect(page.locator('#student-wins')).toHaveText('10');
+    await scanAt(`Challenge result: ${exercise}`);
+  }
+  await page.locator('#student-code').fill('def recover(oracle) -> list:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error');
 }

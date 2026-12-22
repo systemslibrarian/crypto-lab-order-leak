@@ -1,0 +1,135 @@
+{
+  "source": "Published vectors: RFC 8452, Appendix C.2 (all cases without associated data) and NIST CAVP gcmEncryptExtIV256.rsp (first case with a 13-byte and with a 32-byte plaintext, no associated data). One fixed game for each exercise, with made-up keys.",
+  "computed_with": "The Python package cryptography 50.0.1 (AESGCMSIV, AESGCM) and a separate script that uses only hashlib.sha256 for the order-revealing values. The scores are simple sums. Neither the lab nor this kit was used.",
+  "rfc8452_aes_256_gcm_siv": [
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "",
+      "sealed": "07f5f4169bbf55a8400cd47ea6fd400f"
+    },
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "0100000000000000",
+      "sealed": "c2ef328e5c71c83b843122130f7364b761e0b97427e3df28"
+    },
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "010000000000000000000000",
+      "sealed": "9aab2aeb3faa0a34aea8e2b18ca50da9ae6559e48fd10f6e5c9ca17e"
+    },
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "01000000000000000000000000000000",
+      "sealed": "85a01b63025ba19b7fd3ddfc033b3e76c9eac6fa700942702e90862383c6c366"
+    },
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "0100000000000000000000000000000002000000000000000000000000000000",
+      "sealed": "4a6a9db4c8c6549201b9edb53006cba821ec9cf850948a7c86c68ac7539d027fe819e63abcd020b006a976397632eb5d"
+    },
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "010000000000000000000000000000000200000000000000000000000000000003000000000000000000000000000000",
+      "sealed": "c00d121893a9fa603f48ccc1ca3c57ce7499245ea0046db16c53c7c66fe717e39cf6c748837b61f6ee3adcee17534ed5790bc96880a99ba804bd12c0e6a22cc4"
+    },
+    {
+      "key": "0100000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "030000000000000000000000",
+      "plaintext": "01000000000000000000000000000000020000000000000000000000000000000300000000000000000000000000000004000000000000000000000000000000",
+      "sealed": "c2d5160a1f8683834910acdafc41fbb1632d4a353e8b905ec9a5499ac34f96c7e1049eb080883891a4db8caaa1f99dd004d80487540735234e3744512c6f90ce112864c269fc0d9d88c61fa47e39aa08"
+    },
+    {
+      "key": "e66021d5eb8e4f4066d4adb9c33560e4f46e44bb3da0015c94f7088736864200",
+      "nonce": "e0eaf5284d884a0e77d31646",
+      "plaintext": "",
+      "sealed": "169fbb2fbf389a995f6390af22228a62"
+    }
+  ],
+  "nist_aes_256_gcm": [
+    {
+      "key": "82c4f12eeec3b2d3d157b0f992d292b237478d2cecc1d5f161389b97f999057a",
+      "nonce": "7b40b20f5f397177990ef2d1",
+      "plaintext": "982a296ee1cd7086afad976945",
+      "sealed": "ec8e05a0471d6b43a59ca5335f113ddeafc62373cac2f5951bb9165249"
+    },
+    {
+      "key": "268ed1b5d7c9c7304f9cae5fc437b4cd3aebe2ec65f0d85c3918d3d3b5bba89b",
+      "nonce": "9ed9d8180564e0e945f5e5d4",
+      "plaintext": "fe29a40d8ebf57262bdb87191d01843f4ca4b2de97d88273154a0b7d9e2fdb80",
+      "sealed": "791a4a026f16f3a5ea06274bf02baab469860abde5e645f3dd473a5acddeecfc05b2b74db0662550435ef1900e136b15"
+    }
+  ],
+  "departments": {
+    "key": "45b905ac46ce5d8e5182e89d72bb1659cc9bf2ade91a6fef0b47d8af7d816fd0",
+    "nonce": "4e979852e57d3a64c2c64825",
+    "public_shares": {
+      "Support": 14,
+      "Finance": 52,
+      "Research": 4,
+      "Sales": 30
+    },
+    "row_counts": {
+      "Support": 70,
+      "Finance": 260,
+      "Research": 20,
+      "Sales": 150
+    },
+    "deterministic": {
+      "Support": "fe24f167f3cb0f942177a24c05f6446a46c925a6bbfd9773c0992cb52766d59ae7ca41",
+      "Finance": "955e5a57923b62f1d0cc641f4812c2b74884cc9d850e6af0fc0083c9c853626662822a",
+      "Research": "d9251a57303fb2ef53ccef50f2961be58fc77213ffe7efad6f752ad98feb0f120ec925",
+      "Sales": "a0e9b9e16cacfb0ff7aaec10d57d11620ac1659ff43c68f602c1edec9bddb65f465e2f"
+    },
+    "randomized_with_the_same_key_and_nonce": {
+      "Support": "4e979852e57d3a64c2c6482576fbf7b75c9d8774deb2ee4161a8622930230b7d6c94eaeb4985a40d0acd1224d32bbe",
+      "Finance": "4e979852e57d3a64c2c6482576fbf7b75c9d8774deb2ee547db6732821320b4d7061e6e19cd17ae148f2a39dab01bc",
+      "Research": "4e979852e57d3a64c2c6482576fbf7b75c9d8774deb2ee4071ab7727303443408735c7c3d8b5d026c046b9209e236b",
+      "Sales": "4e979852e57d3a64c2c6482576fbf7b75c9d8774deb2ee4175b4773562770b322ec0b880684346a444e713d153fa3d"
+    }
+  },
+  "salaries": {
+    "key": "b2bc98d64130a7f1dec360a18fcfb831538d06f873f6119fc271fdeef420518f",
+    "nonce": "4e979852e57d3a64c2c64825",
+    "row_counts": {
+      "31": 63,
+      "34": 63,
+      "42": 63,
+      "55": 63,
+      "73": 62,
+      "101": 62,
+      "149": 62,
+      "233": 62
+    },
+    "order_revealing": {
+      "31": "0200010002010102",
+      "34": "0200020201010000",
+      "42": "0200020202000002",
+      "55": "0200020000010201",
+      "73": "0201020200020101",
+      "101": "0201000200010202",
+      "149": "0002010101010001",
+      "233": "0000000002000102"
+    },
+    "randomized_with_the_same_key_and_nonce": {
+      "31": "4e979852e57d3a64c2c648250186cd67b0abc6e315c30dcc8e9870070ff4ce880578a7e4cfd84d1e430ac7",
+      "34": "4e979852e57d3a64c2c648250186cd67b0abc6e310c30dcc8e9870bb954c38145f116e71a758f08a48bbaa",
+      "42": "4e979852e57d3a64c2c648250186cd67b0abc6e416c30dcc8e98708edba30dd735b97d6f3dfd459d146587",
+      "55": "4e979852e57d3a64c2c648250186cd67b0abc6e511c30dcc8e9870de3d65b4fea9281fbaefa49b036b7d4b",
+      "73": "4e979852e57d3a64c2c648250186cd67b0abc6e717c30dcc8e987089cb7c1d67aa4999ccf5bcba1f86ce9a",
+      "101": "4e979852e57d3a64c2c648250186cd67b0abc6e114d20dcc8e9870215140fc533fd3f61f1220b4d565cd9d",
+      "149": "4e979852e57d3a64c2c648250186cd67b0abc6e110da0dcc8e9870c4e8b1056de8c814b210cbd1594c1f3b",
+      "233": "4e979852e57d3a64c2c648250186cd67b0abc6e217d00dcc8e987095a6743f27dc3d529b42a406b8fb82f2"
+    }
+  },
+  "right_rows": {
+    "departments_most_common_name_everywhere": 260,
+    "departments_two_rarest_names_swapped": 410,
+    "salaries_lowest_band_everywhere": 63
+  }
+}

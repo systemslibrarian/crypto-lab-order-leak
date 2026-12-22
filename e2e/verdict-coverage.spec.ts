@@ -62,9 +62,10 @@ const MEASUREMENT =
   /\d[\d,.]*(?:\s+[A-Za-z][\w-]*){0,3}\s*(?:rows?|buckets?|ciphertexts?|comparisons?|categories|values|ops?|operations?|bits?|bytes?|B|KB|MB|ms)\b/i
 
 async function markersOnPage(page: Page): Promise<{ verdicts: string[]; claims: string[] }> {
+  // The Challenge panel is a shared component with markers and tests of its own (challenge.spec.ts).
   return page.evaluate(() => ({
-    verdicts: [...document.querySelectorAll('[data-verdict]')].map((element) => element.getAttribute('data-verdict')!),
-    claims: [...document.querySelectorAll('[data-claim]')].map((element) => element.getAttribute('data-claim')!),
+    verdicts: [...document.querySelectorAll('[data-verdict]:not(#challenge *)')].map((element) => element.getAttribute('data-verdict')!),
+    claims: [...document.querySelectorAll('[data-claim]:not(#challenge *)')].map((element) => element.getAttribute('data-claim')!),
   }))
 }
 

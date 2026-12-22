@@ -1,0 +1,274 @@
+{
+  "recordedAt": "2026-12-22T05:24:46.153Z",
+  "testFile": "src/challenge/column-recovery.test.ts",
+  "sourceSha256": "3cdeb30f44a4b087cf41adcbbf39d2ccf89c21e8e5bd0429c0dddefe4aee616e",
+  "baselineArtifactSha256": "57a4d469e1f0493e8e5678106aa54934f4392ca27b91ae137dc4d3fbe7f7f044",
+  "restoredArtifactSha256": "57a4d469e1f0493e8e5678106aa54934f4392ca27b91ae137dc4d3fbe7f7f044",
+  "mutations": [
+    {
+      "name": "a win needs fewer right rows",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "8c9393456f0cd0605a6fa3d679b0176e9bc76b23704c8ec770ae2e7e9d427a4d",
+      "failedTest": "pins the size, the win threshold, the call limit and the public tables"
+    },
+    {
+      "name": "450 right rows are not enough",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "ca6fa1c3b4f96269c473d979aeb7d167ab01c33f4e8ac42d98e6b2b36b706ca3",
+      "failedTest": "needs 450 right rows, and a row with None is not right"
+    },
+    {
+      "name": "rows with None count as right",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "daf470dfb4242b866c1b6994c167aea6430350ce434eef332e9034aeb3876214",
+      "failedTest": "needs 450 right rows, and a row with None is not right"
+    },
+    {
+      "name": "only wrong rows are counted",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "c9cb2eb4cfbb13c212f80a9fd5b10d9f06276ad2cbfab9959f6d6b5465b655f0",
+      "failedTest": "needs 450 right rows, and a row with None is not right"
+    },
+    {
+      "name": "the answer is compared with the wrong rows",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "0acc76a9e90e1788c063733ec5f0c31c634981d174dcaa146af6de0b7992c294",
+      "failedTest": "needs 450 right rows, and a row with None is not right"
+    },
+    {
+      "name": "every finished game is a win",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "d7f35ba0217bca640c2fa2246903dac91123c24526ea2eac7325982cd6fcfc3f",
+      "failedTest": "is won by the matching attack in fresh games and never on the randomized column"
+    },
+    {
+      "name": "fewer rows than the page says",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "e09c639096f768968e27786dbab6f4ada2bae589b72db65357a28aeb2642baf9",
+      "failedTest": "pins the size, the win threshold, the call limit and the public tables"
+    },
+    {
+      "name": "two departments are almost equally common",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "928675777314e904793921510981ab652d542f36347e5386a23db0c9b2f4b500",
+      "failedTest": "pins the size, the win threshold, the call limit and the public tables"
+    },
+    {
+      "name": "every game has the same order of the shares",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "3ca45ceae1137d0b86c6147c04fe3bd66920e4a051e69b29f6a0d5cb0b50ff49",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "some orders of the shares never happen",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "81c2fc902ec26aa71c41da7215f8ad8f16214ac8ae94f5d69eb24dc77c642894",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "every row holds the same department",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "529e32e7d7f2360569b55ba1bac2567b44c50a8253c31cc741377e89b3c26e31",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "the salaries follow a fixed pattern",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "4318b4913be14f1b43a295f717b401b59fe048e9f5f9ca0e6d4c51a176ef5b2e",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "the shares are not the ones that are published",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "c81a8fff76e574c065fead8aa043701f8a8e272c5733e31a040316ac2cf2c4ba",
+      "failedTest": "draws every row on its own from the public distribution"
+    },
+    {
+      "name": "the highest salary is rarer than the others",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "ab7a36bed8b7e8682eb8d77022b49e5ccce5148e3198da7aae54ee30068ea7cb",
+      "failedTest": "draws every row on its own from the public distribution"
+    },
+    {
+      "name": "every department game has the same key",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "0c4d0634adaf79db54b484177d38631b0b91ca2ae043443527b1926ad090cdcd",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "every salary game has the same key",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "47fb8e1a98092511b28d8fd8318b758dd864297f160cfeff6caf6d239e08a85b",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "every game has the same nonce",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "006979d21aed4ccca6fc8460f5571e6574c501ab900195961c33a64e611f3ebd",
+      "failedTest": "makes new rows, new keys and a new order of the shares for every game"
+    },
+    {
+      "name": "the names keep their own length",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "6c65381ee5db39e624d27d1718bc0220ee17c7ccea259017d1c6b1e0a677b3fb",
+      "failedTest": "discloses the public table and the sealed column, and nothing else"
+    },
+    {
+      "name": "the width is too small for the longest name",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "1a107ff935f5c26772183e835a9af446bcf764f95f69da68945c3492a7b23176",
+      "failedTest": "pins the size, the win threshold, the call limit and the public tables"
+    },
+    {
+      "name": "the deterministic column uses another nonce",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "9e417d742c6fd1d59c0a2826b76e5025404e4a3d59310e81c35a122fef8621d8",
+      "failedTest": "reproduces the published vectors and the separately computed columns"
+    },
+    {
+      "name": "the salaries are sealed one too high",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "f2a06cef4af37c978f6149ba072a31fe9e6ce0836ec73362872158fdc8e78072",
+      "failedTest": "reproduces the published vectors and the separately computed columns"
+    },
+    {
+      "name": "the randomized column holds other rows",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "4a2f99a74e9623eebd17114ae66bc1e478882794f3d7d70b3f7473c3bb431798",
+      "failedTest": "seals the randomized column of the same rows as the lab does, with a new nonce for every row"
+    },
+    {
+      "name": "the randomized column has the same key in every game",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "43675f24f10538a5c4e2703be03f1eb553552be24325055d049bfe8cafb7c1c1",
+      "failedTest": "seals the randomized column of the same rows as the lab does, with a new nonce for every row"
+    },
+    {
+      "name": "the randomized column is the leaky one",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "f323c70e5a59b82729977f98be4eb769aa76bd4c7259f50c7374041e810c9d5d",
+      "failedTest": "is won by the matching attack in fresh games and never on the randomized column"
+    },
+    {
+      "name": "every call seals the column again",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "0d0c0dd5b13e40de7eeaf6f138f51ffc0003f87257a1237090d8045a0c8233f3",
+      "failedTest": "gives the same column again when the program asks twice"
+    },
+    {
+      "name": "the public shares are withheld",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "2eedf18e8031b74c61916994f78c8f416d915fb9d7262c422bb58b431b72cd34",
+      "failedTest": "discloses the public table and the sealed column, and nothing else"
+    },
+    {
+      "name": "the public salaries are withheld",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "a19d7eba60a3bce4b938b82145f60a22dfb5f79bf16306ddd24bf900978d8f85",
+      "failedTest": "discloses the public table and the sealed column, and nothing else"
+    },
+    {
+      "name": "info() also gives the hidden departments",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "fe1f6fb6a850ed102ed669cd9341de452abe21ec862cf941ef208396ceb2261a",
+      "failedTest": "discloses the public table and the sealed column, and nothing else"
+    },
+    {
+      "name": "info() also gives the hidden salaries",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "b0f22997cac6a672752a841859410494673779eb3f998eb80b4898a773b6e381",
+      "failedTest": "discloses the public table and the sealed column, and nothing else"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "eb90490bda84f963eee384d957db28dce5e168a754f2d087c4cce89a38b91766",
+      "failedTest": "pins the size, the win threshold, the call limit and the public tables"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "ccf3e8216910c81047ba89c563dce13ec08f860950b43b9e2c78d707c3f2cdc5",
+      "failedTest": "stops the game on a wrong argument or on too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "d656b60bd18ea701076d3378b8825ade16b96b95cd42c64b115c343f652d5820",
+      "failedTest": "stops the game on a wrong argument or on too many calls"
+    },
+    {
+      "name": "column() accepts any scheme name",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "8e8167f91dc71bc13587838d7c7447edfcad698f86abc1f7397f31e50b1d6ab1",
+      "failedTest": "stops the game on a wrong argument or on too many calls"
+    },
+    {
+      "name": "the game does not check the answer",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "cfd828efa47b7ea63bed35b591181d70fb584dba0b92ede5d1fdedf54cea6511",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "bytes are accepted as an answer",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "798d244886b35e925c468d5e8295756500290782061d465b15ad19eae0a356df",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "an answer may be too short",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "ca63e627e137198831c53ab667d88a504f5f5e54bfd9c3947452b164a7e50f3f",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "an answer may be too long",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "6f0d093ab5e404454af6a6b1bc715825dca7ff4f8052a10f8422bc9143a0efeb",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "a value outside the public table is accepted",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "de5f62931d50b858a0fcd859b61b45ce05836a37e77090e981d4a5a02077389c",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "None is refused",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "517915206e5199e6525669f95aff489af8185231ba00bb0b73c50b8ee5a81300",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "numbers are accepted as text",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "a9681d5940ab69a8da27a28f467107953e2b038236963df06fee4dfdd175cd44",
+      "failedTest": "stops the game on an answer that is not one public value or None for each row"
+    },
+    {
+      "name": "a loss is called a win",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "532fd66ea1db7106bd66331c63301a3631aa9412b4c79fbffd6bc99cfe9a1309",
+      "failedTest": "explains the score in plain words, with the right rows for each value"
+    },
+    {
+      "name": "empty rows are not mentioned",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "e8b9c37497071349f63ab13d3bf7c18c0f44a0e79a6ab3f7672cb07b36ccde3d",
+      "failedTest": "explains the score in plain words, with the right rows for each value"
+    },
+    {
+      "name": "the count for each value ignores the answer",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "4f5ad00d3e4baeba289439f627a484074d839be27e63b1b942c78fcc23358adf",
+      "failedTest": "explains the score in plain words, with the right rows for each value"
+    },
+    {
+      "name": "the record leaves out the columns that were read",
+      "file": "src/challenge/column-recovery.ts",
+      "artifactSha256": "53cece020e267b1b17b0fcd56b8b62f2de8eb35711532cf66ad838c7beb458d0",
+      "failedTest": "records the score and the columns that the program read"
+    }
+  ],
+  "allKilled": true
+}

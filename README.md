@@ -4,6 +4,8 @@
 
 Order Leak is a browser-only teaching demo of deterministic AES-GCM-SIV, an exact-hypergeometric BCLO teaching profile, and binary CLWW order-revealing encryption over an 8-bit domain. It demonstrates that ciphertext equality and order are useful database features and also inference signals. It is not production crypto: the domains are deliberately small, and the concrete HMAC-SHA-256 PRF encoding is a documented lab profile rather than a standardized wire format.
 
+The page ends with a **Challenge**: students write the recovery attack themselves in Python, run it in the page against fresh sealed columns, and measure how often it wins.
+
 ## Exhibits
 
 1. The DBA view runs equality, range, and sorting queries on sealed values.
@@ -11,6 +13,7 @@ Order Leak is a browser-only teaching demo of deterministic AES-GCM-SIV, an exac
 3. Reveal scores every recovered cell against separately held truth. The randomized AES-GCM control is put through the same equality query and the same frequency attack as the leaky schemes, and the page reports what they returned at whatever row count is selected: no row matched, every stored ciphertext distinct, no bucket holding more than one row. Those figures are counted per run, not printed from the default — the claims suite runs the control at 240 rows and at 1,000 so a literal cannot be right at both.
 4. The database query path has no decryption key. A separate local validation fixture decrypts each deterministic AES-GCM-SIV department ciphertext to authenticate its tag, discards the plaintext, and shows that authentication does not hide equality leakage.
 5. Matching and shifted auxiliary populations show how inference quality depends on public-data fit; a 24-row option triggers a demo warning without claiming a universal statistical-stability threshold.
+6. The Challenge lets a student's own Python program recover a deterministic department column and an order-revealing salary column, and shows that the same program recovers nothing useful from the randomized control.
 
 ## When to Use It
 
@@ -27,6 +30,35 @@ Choose any of the three columns, switch independently among DTE, OPE, ORE, and r
 Frequency ties are labelled ambiguous rather than guessed. Sorting is complete only for a dense column whose auxiliary distribution matches. Values outside the 8-bit OPE teaching domain are rejected. The randomized AES-GCM control uses a fresh 96-bit nonce for every row. It is not exempted from the attacks: the query and the recovery both run against it, and the verdict is computed from the bucket sizes they measure rather than asserted from the scheme name.
 
 Row-count changes seal a replacement table transactionally: query controls pause while sealing, only the newest requested table may commit, and a delayed randomized query cannot overwrite a newer experiment's status.
+
+## Challenge: recover a sealed column without the key
+
+Both exercises ask for one Python function, `def recover(oracle) -> list`. It returns one value for each of the 500 rows, or `None` for a row that it cannot name.
+
+| Exercise | `oracle.info()` | `oracle.column(...)` | Idea |
+| --- | --- | --- | --- |
+| Departments, sealed with DTE | the public share of each department: 52, 30, 14 and 4 percent, in a new order in every game | `"deterministic"`: AES-GCM-SIV with one key and one nonce for the column | match the counts of equal sealed values to the public shares |
+| Salaries, sealed with ORE | the eight public salaries, all equally common | `"order-revealing"`: binary CLWW, eight digits from 0 to 2 | sort the sealed values with the public comparison rule |
+
+`oracle.column("randomized")` gives the same rows under the randomized AES-GCM control. A program may call the two methods up to 8 times together in one game.
+
+**Win rule.** Every game draws 500 new rows independently from the public distribution and makes new keys. A game is won when at least 450 rows (90%) are right, counted by the lab's own `compareRecovery`. A wrong length, a wrong type or a value outside the public table is an error, never a loss or a win.
+
+**Predicted results.**
+
+| Program | Departments | Salaries |
+| --- | --- | --- |
+| Worked solution | wins every game; two counts are in the wrong order in fewer than 6 of 100 million games | wins every game; a salary is missing in fewer than 1 of 10^28 games |
+| Starter: one public value in every row | about 260 rows right, no win | about 62 rows right, no win |
+| All 500 rows sorted, then cut into eight equal parts | does not apply | about 447 rows right, about half of the games won |
+| Python's plain `sorted()` on the sealed values, without the public rule | does not apply | (2/3)^7, about 6% of the games won: each of the 7 places where the bands separate is in the right order with chance 2/3 |
+| Equal values grouped but not counted: the first sealed value in the column gets the most common name, the next new one the second most common, and so on | about 25% of the games won | does not apply |
+| Equal values grouped, names or salaries given to the groups at random | 1 of 24 games | 1 of 40,320 games |
+| Worked solution on the randomized column | at most 4 rows right, no win | at most 8 rows right, no win |
+
+Two details differ from the exhibits above the Challenge. The exhibits give Finance and Research the same public share, so frequency matching marks them as ambiguous; the Challenge uses four different shares. The Challenge also fills every value up with spaces to eight characters before AES seals it, because AES-GCM and AES-GCM-SIV do not hide the length of a value.
+
+The same games are in the [Python kit](python/README.md) for work without the page. The kit is a separate Python version of the game that needs only the standard library. The page and the kit are both checked against `python/fixtures/column-recovery.json`, which holds published RFC 8452 and NIST vectors and two fixed games made with a third tool.
 
 ## Real-World Usage
 
@@ -51,9 +83,12 @@ npm run test:workflow
 npm run build
 npm run test:a11y
 npm run test:mutations
+npm run test:challenge-mutations
 ```
 
-The suite has 32 unit tests, 8 workflow-control tests, and 24 production-browser claim, verdict-coverage, and accessibility tests. A separate replay gate proves that all 12 recorded rendered-claim mutations are still caught. Two known-answer tests reproduce the RFC 8452 AES-128 and AES-256 empty-plaintext vectors. The suite also checks the live leakage explanation, full sealed matrix and ciphertext-only query API, atomic resealing and stale-query retirement, matching versus shifted auxiliary populations, all 65,536 CLWW comparisons, full-domain OPE monotonicity, exact hypergeometric support, dense-versus-sparse sorting behavior, grouped CDF-boundary matching, pairwise MSDB tree reconstruction, malformed ciphertext rejection, per-session key material for all three schemes, attack-module isolation, randomized-control uniqueness, score arithmetic, support-mismatch rejection, focus continuity after dynamic rerenders, edge cases, arithmetic text contrast, non-text contrast, reflow, and WCAG 2.1 A/AA across desktop and mobile states.
+`npm test` runs the Python kit's tests and then the TypeScript unit tests, so it needs Python 3.10 or newer.
+
+The suite has 48 unit tests, 15 Python kit tests, 8 workflow-control tests, and 38 production-browser claim, verdict-coverage, Challenge, and accessibility tests. A separate replay gate proves that all 12 recorded rendered-claim mutations are still caught. Another gate makes 44 deliberate mistakes in the Challenge's game code, one at a time, and requires the named unit test to catch each one; the result is in `mutation-evidence-challenge.json`. Two known-answer tests reproduce the RFC 8452 AES-128 and AES-256 empty-plaintext vectors. The suite also checks the live leakage explanation, full sealed matrix and ciphertext-only query API, atomic resealing and stale-query retirement, matching versus shifted auxiliary populations, all 65,536 CLWW comparisons, full-domain OPE monotonicity, exact hypergeometric support, dense-versus-sparse sorting behavior, grouped CDF-boundary matching, pairwise MSDB tree reconstruction, malformed ciphertext rejection, per-session key material for all three schemes, attack-module isolation, randomized-control uniqueness, score arithmetic, support-mismatch rejection, focus continuity after dynamic rerenders, edge cases, arithmetic text contrast, non-text contrast, reflow, and WCAG 2.1 A/AA across desktop and mobile states.
 
 ## Performance
 

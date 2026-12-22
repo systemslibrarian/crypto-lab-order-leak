@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
 
 /**
- * Three projects, because the runtime coverage rule (brief D6) needs an order.
+ * Four projects, because the runtime coverage rule (brief D6) needs an order.
  *
  * `verdict-coverage` asserts that every recorded mutation's `(test title,
  * marker)` pair was actually executed by one of the helpers in
@@ -17,6 +17,7 @@ import { defineConfig } from '@playwright/test'
  * `npm run test:verdicts` -- which is the required check, and runs
  * `--project=verdict-coverage` -- pulls in the claims run it depends on
  * without also re-running the axe sweep that the build job already runs.
+ * `challenge` holds the tests of the Python Challenge for the same reason.
  */
 export default defineConfig({
   testDir: './e2e',
@@ -32,6 +33,7 @@ export default defineConfig({
   projects: [
     { name: 'claims', testMatch: /claims\.spec\.ts/ },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/ },
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/ },
     { name: 'verdict-coverage', testMatch: /verdict-coverage\.spec\.ts/, dependencies: ['claims'] },
   ],
   webServer: {
