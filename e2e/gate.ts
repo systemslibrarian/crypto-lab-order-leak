@@ -169,9 +169,10 @@ export async function assertSingleBanner(page: Page): Promise<void> {
 /**
  * List semantics survive their styling.
  *
- * Order Leak currently renders no `ul` or `ol`, so this assertion is vacuous
- * on arrival. It remains in the gate so a future styled list cannot delete its
- * semantics with an invalid explicit role or an empty `role="list"` container.
+ * Order Leak's exhibit strip (`ol`), Further reading and Related demos (`ul`)
+ * are styled lists with `role="list"`. The gate keeps them, and any later
+ * styled list, from deleting their semantics with an invalid explicit role or
+ * an empty `role="list"` container.
  * Roles may be assigned by rendering code, so the live DOM is the authority.
  */
 export async function assertListSemantics(page: Page): Promise<void> {
