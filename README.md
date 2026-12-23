@@ -71,10 +71,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-[Crypto Lab](https://crypto-lab.systemslibrarian.dev/) includes related work on searchable encryption and format-preserving encryption. Those are explicit non-goals here: searchable encryption adds token and access-pattern questions, while format-preserving encryption is deterministic but does not preserve order.
-
 ## Build & Verify
 
 ```bash
@@ -170,8 +166,29 @@ direct push to main can ship past it.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Encrypted query processing with SQL-aware encryption.** Raluca Ada Popa, Catherine M. S. Redfield, Nickolai Zeldovich, Hari Balakrishnan. CryptDB: Protecting Confidentiality with Encrypted Query Processing. ACM Symposium on Operating Systems Principles (SOSP 2011), 2011, pp. 85-100. [doi:10.1145/2043556.2043566](https://doi.org/10.1145/2043556.2043566). Runs SQL queries over encrypted data with a collection of SQL-aware encryption schemes, so that a database administrator never sees decrypted data: the design that the lab's DBA view follows when it answers equality, range and sorting queries on sealed values without the key.
+- **Frequency analysis and sorting attacks on DTE and OPE columns.** Muhammad Naveed, Seny Kamara, Charles V. Wright. Inference Attacks on Property-Preserving Encrypted Databases. ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), 2015, pp. 644-655. [doi:10.1145/2810103.2813651](https://doi.org/10.1145/2810103.2813651). Recovers plaintext from deterministically and order-preserving encrypted database columns using only the encrypted column and public auxiliary data, with frequency analysis, sorting and new attacks based on combinatorial optimization: the frequency matching and sorting of the attacker view and of both Challenge exercises. The lab's CDF-boundary heuristic is a simplified version inspired by this paper, not its optimization attack.
+- **Original order-preserving encryption scheme.** Alexandra Boldyreva, Nathan Chenette, Younho Lee, Adam O'Neill. Order-Preserving Symmetric Encryption. Advances in Cryptology - EUROCRYPT 2009, Springer, 2009, pp. 224-241. [doi:10.1007/978-3-642-01001-9_13](https://doi.org/10.1007/978-3-642-01001-9_13). The order-preserving scheme that this lab's OPE column implements, here in an 8-bit teaching profile with an exact hypergeometric sampler. Its ciphertexts sort like the plaintexts, which is why the sorting attack in the attacker view needs no key.
+- **Order-revealing encryption with limited leakage.** Nathan Chenette, Kevin Lewi, Stephen A. Weis, David J. Wu. Practical Order-Revealing Encryption with Limited Leakage. Fast Software Encryption (FSE 2016), Springer, 2016, pp. 474-493. [doi:10.1007/978-3-662-52993-5_24](https://doi.org/10.1007/978-3-662-52993-5_24). The order-revealing scheme of this lab's ORE column and of the Challenge's salary column: a public rule compares two ciphertexts without the key. In the lab's binary version two ciphertexts also show where their values first differ, the leakage that the attacker view's MSDB tree reads.
+- **What order-revealing encryption leaks besides order.** F. Betül Durak, Thomas M. DuBuisson, David Cash. What Else is Revealed by Order-Revealing Encryption? ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), 2016, pp. 1155-1166. [doi:10.1145/2976749.2978379](https://doi.org/10.1145/2976749.2978379). Shows that ORE ciphertexts give away more plaintext than was thought: the leakage of concrete ORE schemes on non-uniform data allows more accurate recovery than their security theorems suggest, and correlated columns encrypted with ORE reveal more together than one by one. The MSDB-tree recovery in the attacker view uses this kind of scheme-specific leakage.
+- **Leakage-abuse attacks on OPE and ORE.** Paul Grubbs, Kevin Sekniqi, Vincent Bindschaedler, Muhammad Naveed, Thomas Ristenpart. Leakage-Abuse Attacks against Order-Revealing Encryption. IEEE Symposium on Security and Privacy (S&P 2017), 2017, pp. 655-672. [doi:10.1109/SP.2017.44](https://doi.org/10.1109/SP.2017.44). Casts plaintext recovery from OPE- and ORE-encrypted databases as a non-crossing bipartite matching problem that can be fitted to each scheme's leakage, and recovers 99% of first names, 97% of last names and 90% of birthdates in a case study of customer records: a stronger form of the sorting and matching attacks in the attacker view and the salary exercise.
 - **AES-GCM-SIV construction.** S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019. [doi:10.17487/RFC8452](https://doi.org/10.17487/RFC8452). The defining AES-GCM-SIV specification for the deterministic-encryption component.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+Searchable encryption and format-preserving encryption are explicit non-goals here: searchable encryption adds token and access-pattern questions, while format-preserving encryption is deterministic but does not preserve order.
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/)
+- [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/)
+- [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/)
+- [Compression Leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/)
+
+<!-- END GENERATED RELATED DEMOS -->

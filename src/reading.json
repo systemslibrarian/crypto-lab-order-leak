@@ -1,5 +1,53 @@
 [
   {
+    "label": "Encrypted query processing with SQL-aware encryption",
+    "citation": "Raluca Ada Popa, Catherine M. S. Redfield, Nickolai Zeldovich, Hari Balakrishnan. CryptDB: Protecting Confidentiality with Encrypted Query Processing. ACM Symposium on Operating Systems Principles (SOSP 2011), 2011, pp. 85-100.",
+    "doi": "10.1145/2043556.2043566",
+    "catalogId": "CL10140",
+    "checkedUtc": "2026-12-23",
+    "note": "Runs SQL queries over encrypted data with a collection of SQL-aware encryption schemes, so that a database administrator never sees decrypted data: the design that the lab's DBA view follows when it answers equality, range and sorting queries on sealed values without the key."
+  },
+  {
+    "label": "Frequency analysis and sorting attacks on DTE and OPE columns",
+    "citation": "Muhammad Naveed, Seny Kamara, Charles V. Wright. Inference Attacks on Property-Preserving Encrypted Databases. ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), 2015, pp. 644-655.",
+    "doi": "10.1145/2810103.2813651",
+    "catalogId": "CL10123",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers plaintext from deterministically and order-preserving encrypted database columns using only the encrypted column and public auxiliary data, with frequency analysis, sorting and new attacks based on combinatorial optimization: the frequency matching and sorting of the attacker view and of both Challenge exercises. The lab's CDF-boundary heuristic is a simplified version inspired by this paper, not its optimization attack."
+  },
+  {
+    "label": "Original order-preserving encryption scheme",
+    "citation": "Alexandra Boldyreva, Nathan Chenette, Younho Lee, Adam O'Neill. Order-Preserving Symmetric Encryption. Advances in Cryptology - EUROCRYPT 2009, Springer, 2009, pp. 224-241.",
+    "doi": "10.1007/978-3-642-01001-9_13",
+    "catalogId": "CL10122",
+    "checkedUtc": "2026-12-23",
+    "note": "The order-preserving scheme that this lab's OPE column implements, here in an 8-bit teaching profile with an exact hypergeometric sampler. Its ciphertexts sort like the plaintexts, which is why the sorting attack in the attacker view needs no key."
+  },
+  {
+    "label": "Order-revealing encryption with limited leakage",
+    "citation": "Nathan Chenette, Kevin Lewi, Stephen A. Weis, David J. Wu. Practical Order-Revealing Encryption with Limited Leakage. Fast Software Encryption (FSE 2016), Springer, 2016, pp. 474-493.",
+    "doi": "10.1007/978-3-662-52993-5_24",
+    "catalogId": "CL10116",
+    "checkedUtc": "2026-12-23",
+    "note": "The order-revealing scheme of this lab's ORE column and of the Challenge's salary column: a public rule compares two ciphertexts without the key. In the lab's binary version two ciphertexts also show where their values first differ, the leakage that the attacker view's MSDB tree reads."
+  },
+  {
+    "label": "What order-revealing encryption leaks besides order",
+    "citation": "F. Betül Durak, Thomas M. DuBuisson, David Cash. What Else is Revealed by Order-Revealing Encryption? ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), 2016, pp. 1155-1166.",
+    "doi": "10.1145/2976749.2978379",
+    "catalogId": "CL515",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that ORE ciphertexts give away more plaintext than was thought: the leakage of concrete ORE schemes on non-uniform data allows more accurate recovery than their security theorems suggest, and correlated columns encrypted with ORE reveal more together than one by one. The MSDB-tree recovery in the attacker view uses this kind of scheme-specific leakage."
+  },
+  {
+    "label": "Leakage-abuse attacks on OPE and ORE",
+    "citation": "Paul Grubbs, Kevin Sekniqi, Vincent Bindschaedler, Muhammad Naveed, Thomas Ristenpart. Leakage-Abuse Attacks against Order-Revealing Encryption. IEEE Symposium on Security and Privacy (S&P 2017), 2017, pp. 655-672.",
+    "doi": "10.1109/SP.2017.44",
+    "catalogId": "CL318",
+    "checkedUtc": "2026-12-23",
+    "note": "Casts plaintext recovery from OPE- and ORE-encrypted databases as a non-crossing bipartite matching problem that can be fitted to each scheme's leakage, and recovers 99% of first names, 97% of last names and 90% of birthdates in a case study of customer records: a stronger form of the sorting and matching attacks in the attacker view and the salary exercise."
+  },
+  {
     "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019.",
     "doi": "10.17487/RFC8452",
     "catalogId": "CL18990",

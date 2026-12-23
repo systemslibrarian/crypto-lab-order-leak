@@ -19,6 +19,107 @@
       "catalogId": "CL18990",
       "catalogRowAtCheck": 44023,
       "citation": "S. Gueron, A. Langley, Y. Lindell. AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption. RFC 8452, 2019."
+    },
+    {
+      "doi": "10.1145/2043556.2043566",
+      "title": "CryptDB: Protecting Confidentiality with Encrypted Query Processing",
+      "authors": [
+        "Raluca Ada Popa",
+        "Catherine M. S. Redfield",
+        "Nickolai Zeldovich",
+        "Hari Balakrishnan"
+      ],
+      "year": 2011,
+      "venue": "ACM Symposium on Operating Systems Principles (SOSP 2011)",
+      "pages": "85-100",
+      "catalogId": "CL10140",
+      "citation": "Raluca Ada Popa, Catherine M. S. Redfield, Nickolai Zeldovich, Hari Balakrishnan. CryptDB: Protecting Confidentiality with Encrypted Query Processing. ACM Symposium on Operating Systems Principles (SOSP 2011), 2011, pp. 85-100.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2043556.2043566"
+    },
+    {
+      "doi": "10.1145/2810103.2813651",
+      "title": "Inference Attacks on Property-Preserving Encrypted Databases",
+      "authors": [
+        "Muhammad Naveed",
+        "Seny Kamara",
+        "Charles V. Wright"
+      ],
+      "year": 2015,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2015)",
+      "pages": "644-655",
+      "catalogId": "CL10123",
+      "citation": "Muhammad Naveed, Seny Kamara, Charles V. Wright. Inference Attacks on Property-Preserving Encrypted Databases. ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), 2015, pp. 644-655.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813651"
+    },
+    {
+      "doi": "10.1007/978-3-642-01001-9_13",
+      "title": "Order-Preserving Symmetric Encryption",
+      "authors": [
+        "Alexandra Boldyreva",
+        "Nathan Chenette",
+        "Younho Lee",
+        "Adam O'Neill"
+      ],
+      "year": 2009,
+      "venue": "Advances in Cryptology - EUROCRYPT 2009",
+      "pages": "224-241",
+      "catalogId": "CL10122",
+      "citation": "Alexandra Boldyreva, Nathan Chenette, Younho Lee, Adam O'Neill. Order-Preserving Symmetric Encryption. Advances in Cryptology - EUROCRYPT 2009, Springer, 2009, pp. 224-241.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-01001-9_13"
+    },
+    {
+      "doi": "10.1007/978-3-662-52993-5_24",
+      "title": "Practical Order-Revealing Encryption with Limited Leakage",
+      "authors": [
+        "Nathan Chenette",
+        "Kevin Lewi",
+        "Stephen A. Weis",
+        "David J. Wu"
+      ],
+      "year": 2016,
+      "venue": "Fast Software Encryption (FSE 2016)",
+      "pages": "474-493",
+      "catalogId": "CL10116",
+      "citation": "Nathan Chenette, Kevin Lewi, Stephen A. Weis, David J. Wu. Practical Order-Revealing Encryption with Limited Leakage. Fast Software Encryption (FSE 2016), Springer, 2016, pp. 474-493.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-52993-5_24"
+    },
+    {
+      "doi": "10.1145/2976749.2978379",
+      "title": "What Else is Revealed by Order-Revealing Encryption?",
+      "authors": [
+        "F. Betül Durak",
+        "Thomas M. DuBuisson",
+        "David Cash"
+      ],
+      "year": 2016,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2016)",
+      "pages": "1155-1166",
+      "catalogId": "CL515",
+      "citation": "F. Betül Durak, Thomas M. DuBuisson, David Cash. What Else is Revealed by Order-Revealing Encryption? ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), 2016, pp. 1155-1166.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978379"
+    },
+    {
+      "doi": "10.1109/SP.2017.44",
+      "title": "Leakage-Abuse Attacks against Order-Revealing Encryption",
+      "authors": [
+        "Paul Grubbs",
+        "Kevin Sekniqi",
+        "Vincent Bindschaedler",
+        "Muhammad Naveed",
+        "Thomas Ristenpart"
+      ],
+      "year": 2017,
+      "venue": "IEEE Symposium on Security and Privacy (S&P 2017)",
+      "pages": "655-672",
+      "catalogId": "CL318",
+      "citation": "Paul Grubbs, Kevin Sekniqi, Vincent Bindschaedler, Muhammad Naveed, Thomas Ristenpart. Leakage-Abuse Attacks against Order-Revealing Encryption. IEEE Symposium on Security and Privacy (S&P 2017), 2017, pp. 655-672.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP.2017.44"
     }
   ]
 }

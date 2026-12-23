@@ -1,0 +1,6 @@
+[
+  { "id": "search-vault", "title": "Search Vault" },
+  { "id": "dedup-vault", "title": "Dedup Vault" },
+  { "id": "format-ward", "title": "Format Ward" },
+  { "id": "compression-leak", "title": "Compression Leak" }
+]
